@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job-Ready Multi-Agent AI System</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI Engineering Portfolio</p>
+            <h1>Multi-Agent Delivery Console</h1>
+          </div>
+          <div class="status-pill" id="activeProvider">Loading</div>
+        </header>
+
+        <section class="command-panel">
+          <form id="taskForm">
+            <label for="objective">Objective</label>
+            <textarea
+              id="objective"
+              name="objective"
+              rows="7"
+              placeholder="Design a production-ready agent workflow for triaging customer support incidents, storing decisions, and creating implementation tickets."
+            ></textarea>
+            <div class="actions">
+              <button type="submit">Run Agents</button>
+              <button type="button" class="secondary" id="refreshRuns">Refresh Runs</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Provider Keys</h2>
+              <span id="liveMode">Safe mode</span>
+            </div>
+            <div class="providers" id="providers"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Specialized Agents</h2>
+              <span>5 roles</span>
+            </div>
+            <div class="agents" id="agents"></div>
+          </div>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="panel-head">
+            <h2>Latest Output</h2>
+            <span id="runLabel">No run yet</span>
+          </div>
+          <pre id="output">Submit an objective to start the workflow.</pre>
+        </section>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Semantic Memory</h2>
+            <span>SQLite</span>
+          </div>
+          <form id="memoryForm" class="memory-search">
+            <input id="memoryQuery" placeholder="Search prior decisions" />
+            <button type="submit">Search</button>
+          </form>
+          <div id="memoryHits" class="memory-hits"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Recent Runs</h2>
+            <span>Audit trail</span>
+          </div>
+          <div id="runs" class="runs"></div>
+        </section>
+      </aside>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

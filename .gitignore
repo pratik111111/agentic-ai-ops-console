@@ -1,0 +1,15 @@
+.venv/
+git_meta/
+.python_packages/
+.pip_tmp/
+.pip_cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.test_tmp/
+data/*.db
+data/*.db-journal
+api_keys/*/api_key.txt
+api_keys/*/keys/*.txt
