@@ -75,6 +75,11 @@ class HTTPProvider:
 
     def _post_json(self, url: str, payload: dict, headers: dict[str, str]) -> dict:
         data = json.dumps(payload).encode("utf-8")
+        headers = {
+            "Accept": "application/json",
+            "User-Agent": "job-ready-ai/0.1.0 Python urllib client",
+            **headers,
+        }
         request = urllib.request.Request(url, data=data, headers=headers, method="POST")
         try:
             with urllib.request.urlopen(request, timeout=45) as response:
@@ -144,4 +149,3 @@ def build_provider(settings: Settings) -> LLMProvider:
     if not selected_key or not settings.allow_live_provider_calls:
         return LocalSimulationProvider()
     return HTTPProvider(selected_key, settings.models[selected_key.provider])
-
